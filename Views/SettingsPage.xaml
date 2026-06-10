@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="CityExplore.Views.SettingsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="{StaticResource AppBackground}"
+    Title="{Binding Title}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="22" Spacing="18" MaximumWidthRequest="520" HorizontalOptions="Center">
+            <Label Text="{Binding Title}" Style="{StaticResource PageTitleLabel}" HorizontalTextAlignment="Center" />
+            <Label Text="{Binding Subtitle}" Style="{StaticResource SubtitleLabel}" HorizontalTextAlignment="Center" />
+
+            <Border BackgroundColor="White"
+                    Padding="20"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 26">
+
+                <VerticalStackLayout Spacing="14">
+                    <Label Text="{Binding LanguageText}"
+                           FontSize="20"
+                           FontAttributes="Bold" />
+
+                    <Label Text="{Binding SelectLanguageText}"
+                           TextColor="{StaticResource TextMuted}" />
+
+                    <Button Text="🇪🇪 Eesti"
+                            Command="{Binding SetEstonianCommand}" />
+
+                    <Button Text="🇬🇧 English"
+                            Command="{Binding SetEnglishCommand}" />
+
+                    <Button Text="🇷🇺 Русский"
+                            Command="{Binding SetRussianCommand}" />
+
+                    <Label Text="{Binding CurrentLanguageText}"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource Primary}"
+                           HorizontalTextAlignment="Center" />
+
+                    <Label Text="{Binding LanguageSavedText}"
+                           FontSize="13"
+                           TextColor="{StaticResource TextMuted}"
+                           HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

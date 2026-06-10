@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="CityExplore.Views.FavoritesPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:CityExplore.Models"
+    BackgroundColor="{StaticResource AppBackground}"
+    Title="{Binding Title}">
+
+    <Grid RowDefinitions="Auto,*" Padding="18" RowSpacing="16">
+        <VerticalStackLayout Grid.Row="0" HorizontalOptions="Center" Spacing="4">
+            <Label Text="{Binding Title}" Style="{StaticResource PageTitleLabel}" HorizontalTextAlignment="Center" />
+            <Label Text="{Binding Subtitle}" Style="{StaticResource SubtitleLabel}" HorizontalTextAlignment="Center" />
+        </VerticalStackLayout>
+
+        <CollectionView Grid.Row="1"
+                        ItemsSource="{Binding Favorites}"
+                        SelectionMode="None"
+                        MaximumWidthRequest="620"
+                        HorizontalOptions="Center">
+
+            <CollectionView.EmptyView>
+                <Border BackgroundColor="White"
+                        Padding="26"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 26">
+                    <VerticalStackLayout Spacing="8" HorizontalOptions="Center">
+                        <Label Text="♡" FontSize="46" TextColor="{StaticResource Primary}" HorizontalTextAlignment="Center" />
+                        <Label Text="{Binding NoFavoritesText}" FontSize="20" FontAttributes="Bold" HorizontalTextAlignment="Center" />
+                        <Label Text="{Binding NoFavoritesHint}" FontSize="14" TextColor="{StaticResource TextMuted}" HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </Border>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Place">
+                    <Border Margin="0,0,0,12"
+                            Padding="16"
+                            BackgroundColor="White"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 22">
+
+                        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="12">
+                            <Label Grid.Row="0"
+                                   Grid.Column="0"
+                                   Text="{Binding Name}"
+                                   FontSize="20"
+                                   FontAttributes="Bold" />
+
+                            <Label Grid.Row="1"
+                                   Grid.Column="0"
+                                   Text="{Binding ShortDescription}"
+                                   FontSize="14"
+                                   TextColor="{StaticResource TextMuted}" />
+
+                            <Label Grid.Row="2"
+                                   Grid.Column="0"
+                                   Text="{Binding CategoryDisplay}"
+                                   FontSize="13"
+                                   TextColor="{StaticResource Primary}" />
+
+                            <Button Grid.Row="0"
+                                    Grid.RowSpan="3"
+                                    Grid.Column="1"
+                                    Text="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.RemoveText}"
+                                    BackgroundColor="{StaticResource Danger}"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DeleteFavoriteCommand}"
+                                    CommandParameter="{Binding .}" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>
